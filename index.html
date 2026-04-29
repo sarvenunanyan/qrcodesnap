@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VKZXHT4NCV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VKZXHT4NCV');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator — Free, Instant, No Signup</title>
+<meta name="description" content="Free online QR code generator. Create QR codes for URLs, text, WiFi, email, phone and vCard instantly. Download as PNG. No signup required.">
+<meta name="keywords" content="QR code generator, free QR code, QR code maker, WiFi QR code, URL QR code, download QR code, online QR generator 2025">
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --bg: #08070f;
+    --surface: #0f0d1a;
+    --card: #141228;
+    --card2: #1a1633;
+    --border: #2a2450;
+    --border2: #352f6a;
+    --violet: #7c3aed;
+    --violet-light: #a78bfa;
+    --violet-dim: #3b2a6e;
+    --green: #10b981;
+    --green-light: #34d399;
+    --green-dim: #064e3b;
+    --pink: #ec4899;
+    --text: #ede9fe;
+    --text-muted: #7c7a9e;
+    --text-dim: #3d3a5e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Cabinet Grotesk',sans-serif; min-height:100vh; overflow-x:hidden; }
+
+  /* Ambient glow */
+  .ambient { position:fixed; top:0; left:0; right:0; height:500px; background:radial-gradient(ellipse 800px 400px at 50% -100px, rgba(124,58,237,0.15) 0%, transparent 70%); pointer-events:none; z-index:0; }
+  .ambient2 { position:fixed; bottom:0; right:0; width:600px; height:400px; background:radial-gradient(ellipse at 100% 100%, rgba(16,185,129,0.08) 0%, transparent 60%); pointer-events:none; z-index:0; }
+
+  /* Header */
+  header { position:relative; z-index:10; padding:0 40px; height:68px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); background:rgba(8,7,15,0.85); backdrop-filter:blur(20px); }
+  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .logo-mark { width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,var(--violet),var(--pink)); display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+  .logo-text { font-size:1.15rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+  .logo-text span { color:var(--violet-light); }
+  nav { display:flex; gap:6px; align-items:center; }
+  .nav-link { color:var(--text-muted); text-decoration:none; font-size:0.82rem; padding:6px 14px; border-radius:8px; transition:all 0.2s; font-weight:500; }
+  .nav-link:hover { color:var(--text); background:var(--surface); }
+
+  /* Hero */
+  .hero { position:relative; z-index:1; text-align:center; padding:64px 20px 48px; }
+  .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(124,58,237,0.12); border:1px solid var(--violet-dim); color:var(--violet-light); font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:6px 18px; border-radius:100px; margin-bottom:24px; }
+  .badge-dot { width:6px; height:6px; background:var(--green); border-radius:50%; box-shadow:0 0 8px var(--green); animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  .hero h1 { font-size:clamp(2.6rem,5.5vw,4.2rem); font-weight:800; line-height:1.08; letter-spacing:-0.04em; margin-bottom:18px; }
+  .hero h1 .line2 { background:linear-gradient(135deg,var(--violet-light) 0%,var(--pink) 50%,var(--green-light) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .hero p { color:var(--text-muted); font-size:1rem; max-width:480px; margin:0 auto; line-height:1.7; font-weight:400; }
+
+  /* Main Generator */
+  .generator { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:0 24px 80px; display:grid; grid-template-columns:1fr 380px; gap:24px; align-items:start; }
+
+  /* Left Panel */
+  .left-panel { display:flex; flex-direction:column; gap:16px; }
+
+  /* Type Tabs */
+  .type-tabs { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:8px; display:flex; gap:4px; flex-wrap:wrap; }
+  .type-tab { flex:1; min-width:80px; padding:10px 8px; background:transparent; border:none; color:var(--text-muted); font-family:'Cabinet Grotesk',sans-serif; font-size:0.8rem; font-weight:600; cursor:pointer; border-radius:9px; transition:all 0.2s; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .type-tab .tab-icon { font-size:1.1rem; }
+  .type-tab.active { background:var(--violet); color:#fff; box-shadow:0 4px 20px rgba(124,58,237,0.35); }
+  .type-tab:hover:not(.active) { background:var(--card2); color:var(--text); }
+
+  /* Input Card */
+  .input-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; }
+  .input-card h3 { font-size:0.85rem; font-weight:700; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:20px; }
+
+  .field { display:flex; flex-direction:column; gap:7px; margin-bottom:16px; }
+  .field:last-child { margin-bottom:0; }
+  label { font-size:0.75rem; font-weight:600; color:var(--text-muted); letter-spacing:0.05em; }
+  input[type="text"], input[type="url"], input[type="email"], input[type="tel"], input[type="password"], textarea, select {
+    background:var(--surface); border:1px solid var(--border); color:var(--text);
+    padding:11px 14px; border-radius:9px; font-family:'Cabinet Grotesk',sans-serif;
+    font-size:0.92rem; font-weight:400; outline:none; transition:border-color 0.2s;
+    width:100%;
+  }
+  input:focus, textarea:focus, select:focus { border-color:var(--violet); background:rgba(124,58,237,0.06); }
+  textarea { resize:vertical; min-height:90px; line-height:1.6; }
+  select { cursor:pointer; appearance:none; }
+  .field-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+  /* Customise Card */
+  .custom-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; }
+  .custom-card h3 { font-size:0.85rem; font-weight:700; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:20px; }
+  .custom-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .color-field { display:flex; flex-direction:column; gap:7px; }
+  .color-field label { font-size:0.75rem; font-weight:600; color:var(--text-muted); }
+  .color-wrap { display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:8px 12px; cursor:pointer; transition:border-color 0.2s; }
+  .color-wrap:hover { border-color:var(--violet); }
+  .color-preview { width:28px; height:28px; border-radius:6px; border:2px solid rgba(255,255,255,0.15); flex-shrink:0; }
+  .color-val { font-family:'DM Mono',monospace; font-size:0.82rem; color:var(--text-muted); }
+  input[type="color"] { position:absolute; opacity:0; width:1px; height:1px; }
+  .size-btns { display:flex; gap:6px; }
+  .size-btn { flex:1; padding:9px 4px; background:var(--surface); border:1px solid var(--border); color:var(--text-muted); font-family:'Cabinet Grotesk',sans-serif; font-size:0.78rem; font-weight:600; border-radius:8px; cursor:pointer; transition:all 0.2s; text-align:center; }
+  .size-btn.active, .size-btn:hover { background:var(--violet-dim); border-color:var(--violet); color:var(--violet-light); }
+
+  /* Generate Button */
+  .gen-btn { width:100%; background:linear-gradient(135deg,var(--violet),var(--pink)); color:#fff; border:none; padding:16px; font-family:'Cabinet Grotesk',sans-serif; font-size:1rem; font-weight:700; letter-spacing:-0.01em; cursor:pointer; border-radius:12px; transition:all 0.2s; margin-top:4px; }
+  .gen-btn:hover { opacity:0.9; transform:translateY(-1px); box-shadow:0 8px 30px rgba(124,58,237,0.4); }
+  .gen-btn:active { transform:translateY(0); }
+
+  /* Right Panel — QR Output */
+  .right-panel { position:sticky; top:20px; }
+  .qr-card { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+  .qr-header { padding:18px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+  .qr-header h3 { font-size:0.9rem; font-weight:700; }
+  .qr-live { display:flex; align-items:center; gap:6px; font-size:0.72rem; color:var(--green); font-weight:600; }
+  .qr-live::before { content:''; width:6px; height:6px; background:var(--green); border-radius:50%; box-shadow:0 0 6px var(--green); animation:pulse 2s infinite; }
+
+  .qr-display { padding:32px; display:flex; align-items:center; justify-content:center; min-height:280px; background:radial-gradient(circle at center,rgba(124,58,237,0.05) 0%,transparent 70%); }
+  #qr-output { display:flex; align-items:center; justify-content:center; }
+  #qr-output canvas, #qr-output img { border-radius:8px; }
+
+  .qr-empty { text-align:center; color:var(--text-dim); }
+  .qr-empty-icon { font-size:3rem; margin-bottom:12px; opacity:0.4; }
+  .qr-empty p { font-size:0.85rem; line-height:1.6; }
+
+  .qr-footer { padding:18px 22px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:10px; }
+  .dl-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:13px; border-radius:10px; font-family:'Cabinet Grotesk',sans-serif; font-size:0.88rem; font-weight:700; cursor:pointer; transition:all 0.2s; border:none; text-decoration:none; }
+  .dl-png { background:var(--green); color:#fff; }
+  .dl-png:hover { background:var(--green-light); color:#064e3b; }
+  .dl-svg { background:var(--card2); border:1px solid var(--border2); color:var(--violet-light); }
+  .dl-svg:hover { background:var(--violet-dim); border-color:var(--violet); }
+
+  /* Info section */
+  .info-section { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:0 24px 80px; }
+  .info-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:40px; }
+  .info-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; transition:border-color 0.2s; }
+  .info-card:hover { border-color:var(--violet-dim); }
+  .info-icon { font-size:1.6rem; margin-bottom:12px; }
+  .info-card h4 { font-size:0.95rem; font-weight:700; margin-bottom:8px; }
+  .info-card p { font-size:0.83rem; color:var(--text-muted); line-height:1.7; }
+
+  /* Use cases */
+  .use-cases { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:28px; }
+  .use-cases h2 { font-size:1.4rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:20px; }
+  .use-cases h2 span { color:var(--violet-light); }
+  .use-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .use-item { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px; text-align:center; }
+  .use-item .use-icon { font-size:1.5rem; margin-bottom:8px; }
+  .use-item p { font-size:0.78rem; color:var(--text-muted); line-height:1.5; }
+
+  footer { position:relative; z-index:1; border-top:1px solid var(--border); padding:28px 40px; display:flex; justify-content:space-between; align-items:center; }
+  footer p { font-size:0.75rem; color:var(--text-dim); }
+  footer a { color:var(--text-muted); text-decoration:none; font-size:0.75rem; }
+  footer a:hover { color:var(--violet-light); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+  .generator { animation:fadeUp 0.5s ease forwards; }
+
+  @media(max-width:900px) {
+    header{padding:0 16px} nav{display:none}
+    .generator{grid-template-columns:1fr}
+    .right-panel{position:static}
+    .info-grid{grid-template-columns:1fr 1fr}
+    .use-grid{grid-template-columns:1fr 1fr}
+    footer{flex-direction:column;gap:10px;text-align:center}
+  }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="ambient2"></div>
+
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-mark">⬡</div>
+    <span class="logo-text">QRCode<span>Snap</span></span>
+  </a>
+  <nav>
+    <a href="#generator" class="nav-link">Generator</a>
+    <a href="#usecases" class="nav-link">Use Cases</a>
+    <a href="about.html" class="nav-link">About</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-badge"><span class="badge-dot"></span>Free · Instant · No Signup</div>
+  <h1>Generate Any<br><span class="line2">QR Code</span><br>in Seconds</h1>
+  <p>URLs, WiFi passwords, contacts, email, phone — create beautiful QR codes instantly and download them free.</p>
+</div>
+
+<div class="generator" id="generator">
+
+  <!-- Left Panel -->
+  <div class="left-panel">
+
+    <!-- Type Selector -->
+    <div class="type-tabs">
+      <button class="type-tab active" onclick="setType('url',this)"><span class="tab-icon">🔗</span>URL</button>
+      <button class="type-tab" onclick="setType('text',this)"><span class="tab-icon">📝</span>Text</button>
+      <button class="type-tab" onclick="setType('wifi',this)"><span class="tab-icon">📶</span>WiFi</button>
+      <button class="type-tab" onclick="setType('email',this)"><span class="tab-icon">✉️</span>Email</button>
+      <button class="type-tab" onclick="setType('phone',this)"><span class="tab-icon">📞</span>Phone</button>
+      <button class="type-tab" onclick="setType('vcard',this)"><span class="tab-icon">👤</span>Contact</button>
+    </div>
+
+    <!-- Input Fields -->
+    <div class="input-card">
+      <h3 id="input-title">Enter URL</h3>
+      <div id="input-fields">
+        <!-- URL (default) -->
+        <div class="field">
+          <label>Website URL</label>
+          <input type="url" id="url-input" placeholder="https://example.com" oninput="autoGenerate()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Customise -->
+    <div class="custom-card">
+      <h3>Customise</h3>
+      <div class="custom-grid">
+        <div class="color-field">
+          <label>QR Color</label>
+          <div class="color-wrap" onclick="document.getElementById('qr-color').click()">
+            <div class="color-preview" id="qr-color-preview" style="background:#ffffff"></div>
+            <span class="color-val" id="qr-color-val">#FFFFFF</span>
+            <input type="color" id="qr-color" value="#ffffff" onchange="updateColorPreview('qr-color','qr-color-preview','qr-color-val');autoGenerate()">
+          </div>
+        </div>
+        <div class="color-field">
+          <label>Background</label>
+          <div class="color-wrap" onclick="document.getElementById('bg-color').click()">
+            <div class="color-preview" id="bg-color-preview" style="background:#1a1633"></div>
+            <span class="color-val" id="bg-color-val">#1A1633</span>
+            <input type="color" id="bg-color" value="#1a1633" onchange="updateColorPreview('bg-color','bg-color-preview','bg-color-val');autoGenerate()">
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <label style="font-size:0.75rem;font-weight:600;color:var(--text-muted);display:block;margin-bottom:8px;">Size</label>
+        <div class="size-btns">
+          <button class="size-btn" onclick="setSize(128,this)">Small</button>
+          <button class="size-btn active" onclick="setSize(256,this)">Medium</button>
+          <button class="size-btn" onclick="setSize(512,this)">Large</button>
+          <button class="size-btn" onclick="setSize(1024,this)">XL</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="gen-btn" onclick="generateQR()">⚡ Generate QR Code</button>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="right-panel">
+    <div class="qr-card">
+      <div class="qr-header">
+        <h3>Your QR Code</h3>
+        <span class="qr-live">Live Preview</span>
+      </div>
+      <div class="qr-display">
+        <div id="qr-output">
+          <div class="qr-empty">
+            <div class="qr-empty-icon">⬡</div>
+            <p>Enter your content<br>and your QR code<br>will appear here</p>
+          </div>
+        </div>
+      </div>
+      <div class="qr-footer">
+        <button class="dl-btn dl-png" onclick="downloadQR()">⬇ Download PNG</button>
+        <button class="dl-btn dl-svg" onclick="copyQR()">⎘ Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Info Section -->
+<div class="info-section" id="usecases">
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-icon">⚡</div>
+      <h4>Instant Generation</h4>
+      <p>QR codes generate in real time as you type. No waiting, no loading spinners.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🎨</div>
+      <h4>Fully Customisable</h4>
+      <p>Choose your own QR and background colours. Make it match your brand perfectly.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">📥</div>
+      <h4>High-Res Download</h4>
+      <p>Download at up to 1024×1024px — sharp enough for print, packaging, or large displays.</p>
+    </div>
+  </div>
+
+  <div class="use-cases">
+    <h2>What Can You Use <span>QR Codes</span> For?</h2>
+    <div class="use-grid">
+      <div class="use-item"><div class="use-icon">🍕</div><p>Restaurant menus & ordering</p></div>
+      <div class="use-item"><div class="use-icon">📶</div><p>Share WiFi passwords instantly</p></div>
+      <div class="use-item"><div class="use-icon">💼</div><p>Business cards & networking</p></div>
+      <div class="use-item"><div class="use-icon">🛍️</div><p>Product packaging & labels</p></div>
+      <div class="use-item"><div class="use-icon">📢</div><p>Marketing & advertising</p></div>
+      <div class="use-item"><div class="use-icon">🎟️</div><p>Event tickets & check-in</p></div>
+      <div class="use-item"><div class="use-icon">🔗</div><p>Social media profile links</p></div>
+      <div class="use-item"><div class="use-icon">📍</div><p>Location & directions</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 QRCodeSnap.net — Free QR code generator. No signup required.</p>
+  <div style="display:flex;gap:20px">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<script>
+let currentType = 'url';
+let qrSize = 256;
+let qrInstance = null;
+
+const inputConfigs = {
+  url: {
+    title: 'Enter URL',
+    fields: `<div class="field"><label>Website URL</label><input type="url" id="url-input" placeholder="https://example.com" oninput="autoGenerate()"></div>`
+  },
+  text: {
+    title: 'Enter Text',
+    fields: `<div class="field"><label>Your Text</label><textarea id="text-input" placeholder="Enter any text, message or note..." oninput="autoGenerate()"></textarea></div>`
+  },
+  wifi: {
+    title: 'WiFi Network',
+    fields: `
+      <div class="field"><label>Network Name (SSID)</label><input type="text" id="wifi-ssid" placeholder="MyHomeNetwork" oninput="autoGenerate()"></div>
+      <div class="field-row">
+        <div class="field"><label>Password</label><input type="password" id="wifi-pass" placeholder="••••••••" oninput="autoGenerate()"></div>
+        <div class="field"><label>Security</label><select id="wifi-sec" onchange="autoGenerate()"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="">None</option></select></div>
+      </div>`
+  },
+  email: {
+    title: 'Email Address',
+    fields: `
+      <div class="field"><label>Email Address</label><input type="email" id="email-input" placeholder="hello@example.com" oninput="autoGenerate()"></div>
+      <div class="field"><label>Subject (optional)</label><input type="text" id="email-subject" placeholder="Subject line" oninput="autoGenerate()"></div>
+      <div class="field"><label>Message (optional)</label><textarea id="email-body" placeholder="Pre-filled message..." oninput="autoGenerate()" style="min-height:70px"></textarea></div>`
+  },
+  phone: {
+    title: 'Phone Number',
+    fields: `<div class="field"><label>Phone Number</label><input type="tel" id="phone-input" placeholder="+1 234 567 8900" oninput="autoGenerate()"></div>`
+  },
+  vcard: {
+    title: 'Contact Card (vCard)',
+    fields: `
+      <div class="field-row">
+        <div class="field"><label>First Name</label><input type="text" id="vcard-first" placeholder="John" oninput="autoGenerate()"></div>
+        <div class="field"><label>Last Name</label><input type="text" id="vcard-last" placeholder="Smith" oninput="autoGenerate()"></div>
+      </div>
+      <div class="field"><label>Phone</label><input type="tel" id="vcard-phone" placeholder="+1 234 567 8900" oninput="autoGenerate()"></div>
+      <div class="field"><label>Email</label><input type="email" id="vcard-email" placeholder="john@example.com" oninput="autoGenerate()"></div>
+      <div class="field"><label>Website (optional)</label><input type="url" id="vcard-web" placeholder="https://example.com" oninput="autoGenerate()"></div>`
+  }
+};
+
+function setType(type, btn) {
+  currentType = type;
+  document.querySelectorAll('.type-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const cfg = inputConfigs[type];
+  document.getElementById('input-title').textContent = cfg.title;
+  document.getElementById('input-fields').innerHTML = cfg.fields;
+  clearQR();
+}
+
+function getQRContent() {
+  switch(currentType) {
+    case 'url':    return document.getElementById('url-input')?.value || '';
+    case 'text':   return document.getElementById('text-input')?.value || '';
+    case 'wifi': {
+      const ssid = document.getElementById('wifi-ssid')?.value || '';
+      const pass = document.getElementById('wifi-pass')?.value || '';
+      const sec  = document.getElementById('wifi-sec')?.value || 'WPA';
+      if (!ssid) return '';
+      return `WIFI:T:${sec};S:${ssid};P:${pass};;`;
+    }
+    case 'email': {
+      const addr = document.getElementById('email-input')?.value || '';
+      const subj = document.getElementById('email-subject')?.value || '';
+      const body = document.getElementById('email-body')?.value || '';
+      if (!addr) return '';
+      let str = `mailto:${addr}`;
+      const params = [];
+      if (subj) params.push(`subject=${encodeURIComponent(subj)}`);
+      if (body) params.push(`body=${encodeURIComponent(body)}`);
+      if (params.length) str += '?' + params.join('&');
+      return str;
+    }
+    case 'phone':  return document.getElementById('phone-input')?.value ? `tel:${document.getElementById('phone-input').value}` : '';
+    case 'vcard': {
+      const first = document.getElementById('vcard-first')?.value || '';
+      const last  = document.getElementById('vcard-last')?.value || '';
+      const phone = document.getElementById('vcard-phone')?.value || '';
+      const email = document.getElementById('vcard-email')?.value || '';
+      const web   = document.getElementById('vcard-web')?.value || '';
+      if (!first && !last) return '';
+      let v = `BEGIN:VCARD\nVERSION:3.0\nN:${last};${first}\nFN:${first} ${last}`;
+      if (phone) v += `\nTEL:${phone}`;
+      if (email) v += `\nEMAIL:${email}`;
+      if (web)   v += `\nURL:${web}`;
+      v += '\nEND:VCARD';
+      return v;
+    }
+  }
+  return '';
+}
+
+function generateQR() {
+  const content = getQRContent();
+  if (!content.trim()) { clearQR(); return; }
+  const qrColor  = document.getElementById('qr-color').value;
+  const bgColor  = document.getElementById('bg-color').value;
+  const output   = document.getElementById('qr-output');
+  output.innerHTML = '';
+  try {
+    qrInstance = new QRCode(output, {
+      text: content,
+      width: qrSize,
+      height: qrSize,
+      colorDark: qrColor,
+      colorLight: bgColor,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  } catch(e) {
+    output.innerHTML = '<p style="color:#ef4444;font-size:0.85rem;text-align:center">Invalid input. Please check your content.</p>';
+  }
+}
+
+function autoGenerate() {
+  clearTimeout(window._autoTimer);
+  window._autoTimer = setTimeout(generateQR, 300);
+}
+
+function clearQR() {
+  document.getElementById('qr-output').innerHTML = `
+    <div class="qr-empty">
+      <div class="qr-empty-icon">⬡</div>
+      <p>Enter your content<br>and your QR code<br>will appear here</p>
+    </div>`;
+  qrInstance = null;
+}
+
+function downloadQR() {
+  const canvas = document.querySelector('#qr-output canvas');
+  if (!canvas) { alert('Please generate a QR code first!'); return; }
+  const link = document.createElement('a');
+  link.download = 'qrcode-qrcodesnap.net.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+function copyQR() {
+  const canvas = document.querySelector('#qr-output canvas');
+  if (!canvas) { alert('Please generate a QR code first!'); return; }
+  canvas.toBlob(blob => {
+    try {
+      navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+      const btn = document.querySelector('.dl-svg');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => btn.innerHTML = '⎘ Copy to Clipboard', 2000);
+    } catch(e) {
+      downloadQR();
+    }
+  });
+}
+
+function setSize(size, btn) {
+  qrSize = size;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (getQRContent()) generateQR();
+}
+
+function updateColorPreview(inputId, previewId, valId) {
+  const val = document.getElementById(inputId).value;
+  document.getElementById(previewId).style.background = val;
+  document.getElementById(valId).textContent = val.toUpperCase();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VKZXHT4NCV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VKZXHT4NCV');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — QRCodeSnap.net</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#08070f; --surface:#0f0d1a; --card:#141228; --border:#2a2450; --violet:#7c3aed; --violet-light:#a78bfa; --violet-dim:#3b2a6e; --green:#10b981; --pink:#ec4899; --text:#ede9fe; --text-muted:#7c7a9e; --text-dim:#3d3a5e; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Cabinet Grotesk',sans-serif; }
+  .ambient { position:fixed; top:0; left:0; right:0; height:400px; background:radial-gradient(ellipse 800px 300px at 50% -100px,rgba(124,58,237,0.12) 0%,transparent 70%); pointer-events:none; z-index:0; }
+  header { position:relative; z-index:10; padding:0 40px; height:68px; display:flex; align-items:center; border-bottom:1px solid var(--border); background:rgba(8,7,15,0.85); backdrop-filter:blur(20px); }
+  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .logo-mark { width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,var(--violet),var(--pink)); display:flex; align-items:center; justify-content:center; }
+  .logo-text { font-size:1.15rem; font-weight:800; color:var(--text); }
+  .logo-text span { color:var(--violet-light); }
+  .content { position:relative; z-index:1; max-width:580px; margin:0 auto; padding:60px 24px 100px; }
+  h1 { font-size:2rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:10px; }
+  h1 span { background:linear-gradient(135deg,var(--violet-light),var(--pink)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .subtitle { color:var(--text-muted); font-size:0.95rem; margin-bottom:36px; line-height:1.7; }
+  .form-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:32px; }
+  .field { display:flex; flex-direction:column; gap:7px; margin-bottom:18px; }
+  label { font-size:0.75rem; font-weight:600; color:var(--text-muted); letter-spacing:0.05em; }
+  input, textarea, select { background:var(--surface); border:1px solid var(--border); color:var(--text); padding:11px 14px; border-radius:9px; font-family:'Cabinet Grotesk',sans-serif; font-size:0.92rem; outline:none; transition:border-color 0.2s; width:100%; }
+  input:focus, textarea:focus { border-color:var(--violet); background:rgba(124,58,237,0.06); }
+  textarea { resize:vertical; min-height:100px; line-height:1.6; }
+  select { cursor:pointer; appearance:none; }
+  .submit-btn { width:100%; background:linear-gradient(135deg,var(--violet),var(--pink)); color:#fff; border:none; padding:14px; font-family:'Cabinet Grotesk',sans-serif; font-size:0.95rem; font-weight:700; cursor:pointer; border-radius:10px; margin-top:6px; transition:all 0.2s; }
+  .submit-btn:hover { opacity:0.9; transform:translateY(-1px); }
+  .success { display:none; margin-top:14px; padding:14px 18px; background:rgba(16,185,129,0.1); border-left:2px solid var(--green); color:#34d399; font-size:0.85rem; border-radius:0 8px 8px 0; }
+  footer { position:relative; z-index:1; border-top:1px solid var(--border); padding:28px 40px; display:flex; justify-content:space-between; }
+  footer p, footer a { font-size:0.75rem; color:var(--text-dim); text-decoration:none; }
+  @media(max-width:768px) { header{padding:0 16px} footer{flex-direction:column;gap:10px} }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-mark">⬡</div>
+    <span class="logo-text">QRCode<span>Snap</span></span>
+  </a>
+</header>
+<div class="content">
+  <h1>Get in <span>Touch</span></h1>
+  <p class="subtitle">Bug report, feature request, or just want to say hi? We'd love to hear from you.</p>
+  <div class="form-card">
+    <div class="field"><label>Your Name</label><input type="text" id="name" placeholder="Jane Smith"></div>
+    <div class="field"><label>Email Address</label><input type="email" id="email" placeholder="jane@example.com"></div>
+    <div class="field">
+      <label>Subject</label>
+      <select id="subject">
+        <option value="">Select a topic...</option>
+        <option>Bug report</option>
+        <option>Feature request</option>
+        <option>Wrong QR code output</option>
+        <option>General feedback</option>
+        <option>Partnership / advertising</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field"><label>Message</label><textarea id="message" placeholder="Tell us more..."></textarea></div>
+    <button class="submit-btn" onclick="handleSubmit()">Send Message →</button>
+    <div class="success" id="successMsg">✓ Message sent! We'll get back to you soon.</div>
+  </div>
+</div>
+<footer>
+  <p>© 2025 QRCodeSnap.net — Free QR code generator</p>
+  <div style="display:flex;gap:20px"><a href="privacy.html">Privacy</a><a href="about.html">About</a></div>
+</footer>
+<script>
+function handleSubmit() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  if (!name || !email || !message) { alert('Please fill in all required fields.'); return; }
+  document.getElementById('successMsg').style.display = 'block';
+  const btn = document.querySelector('.submit-btn');
+  btn.disabled = true; btn.textContent = 'Sent ✓';
+  btn.style.background = 'var(--green)';
+}
+</script>
+</body>
+</html>
